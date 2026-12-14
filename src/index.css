@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: theme('colors.bg');
+    color: theme('colors.ink');
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgba(201, 162, 75, 0.35);
+    color: theme('colors.ink');
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.accent');
+    outline-offset: 3px;
+  }
+  /* Scrollbar tipis agar tidak mengganggu tema gelap */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2e2e33 transparent;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+  .font-display {
+    font-variation-settings: 'SOFT' 60, 'WONK' 0;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply bg-accent text-bg hover:bg-[#d8b25e];
+  }
+  .btn-ghost {
+    @apply border border-lineStrong text-ink hover:border-accent hover:text-accent;
+  }
+  .btn-sm {
+    @apply inline-flex items-center gap-2 rounded-full border border-lineStrong px-4 py-2 text-sm text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-medium text-bg transition-colors hover:bg-[#d8b25e] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  /* Papan grafik di latar Hero. Dipudarkan dengan lapisan gradasi biasa (lebih ringan dari mask-image). */
+  .graph-paper {
+    background-image:
+      linear-gradient(to right, rgba(244, 239, 230, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 239, 230, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .graph-fade {
+    background: radial-gradient(ellipse 85% 75% at 62% 35%, transparent 25%, theme('colors.bg') 78%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
