@@ -19,7 +19,7 @@ returns boolean
 language sql
 stable
 as $$
-  select lower(coalesce(auth.jwt() ->> 'email', '')) = lower('GANTI_DENGAN_EMAIL_ADMIN_KAMU');  -- >>> GANTI <<<
+  select lower(coalesce(auth.jwt() ->> 'email', '')) = lower('rezamuhammadpahlevi962@gmail.com');  -- >>> GANTI <<<
 $$;
 
 

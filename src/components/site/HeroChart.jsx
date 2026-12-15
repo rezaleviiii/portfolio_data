@@ -170,7 +170,7 @@ export function HeroChart() {
   return (
     <div ref={root} className="rounded-[28px] border border-line bg-surface p-4 sm:p-5">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <span className="font-mono text-xs text-muted">regresi_linear.ipynb</span>
+        <span className="font-mono text-xs text-muted">prediksi_penjualan.ipynb</span>
         <span className="stat font-mono text-xs tabular-nums text-accent">R² = {r2.toFixed(2)}</span>
       </div>
 
@@ -200,10 +200,10 @@ export function HeroChart() {
         ))}
         <line x1={PAD.l} x2={PAD.l} y1={PAD.t} y2={H - PAD.b} stroke="#F4EFE6" strokeOpacity="0.25" />
         <text x={(PAD.l + W - PAD.r) / 2} y={H - 5} textAnchor="middle" className="fill-muted" fontSize="13">
-          jam belajar
+          biaya iklan (juta Rp)
         </text>
         <text transform={`rotate(-90 13 ${H / 2 - 10})`} x="13" y={H / 2 - 10} textAnchor="middle" className="fill-muted" fontSize="13">
-          nilai ujian
+          penjualan (juta Rp)
         </text>
 
         {/* selisih tiap titik terhadap garis */}

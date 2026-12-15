@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 
 /**
- * Logo teknologi dari simpleicons.org, diwarnai krem agar serasi dengan tema.
- * Bila logo tidak ditemukan, tampil singkatan nama sebagai gantinya.
+ * Logo skill: memakai gambar unggahan (url) bila ada,
+ * bila tidak memakai simpleicons.org, bila gagal tampil singkatan nama.
  */
-export function SkillIcon({ slug, name }) {
+export function SkillIcon({ slug, name, url }) {
   const [failed, setFailed] = useState(false);
+  const src = url || (slug ? `https://cdn.simpleicons.org/${encodeURIComponent(slug)}/F4EFE6` : '');
 
-  if (!slug || failed) {
+  if (!src || failed) {
     return (
       <span
         aria-hidden="true"
@@ -20,7 +21,7 @@ export function SkillIcon({ slug, name }) {
 
   return (
     <img
-      src={`https://cdn.simpleicons.org/${encodeURIComponent(slug)}/F4EFE6`}
+      src={src}
       alt=""
       width="18"
       height="18"

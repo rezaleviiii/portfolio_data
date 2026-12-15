@@ -159,7 +159,7 @@ export const defaultData = {
   },
 
   contact: {
-    title: 'Punya data, ide, atau lowongan? Ayo ngobrol.',
+    title: 'Ada proyek atau peluang untuk didiskusikan? Mari terhubung.',
     desc: 'Kirim pesan, saya usahakan membalas dalam beberapa hari.',
     email: 'rezam.pahlevi963@gmail.com',
     whatsapp: '',

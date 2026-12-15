@@ -18,7 +18,7 @@ export function Skills() {
               key={s.id}
               className="flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2.5 text-[15px] text-ink/90 transition-colors hover:border-accent/60"
             >
-              <SkillIcon slug={s.icon} name={s.name} />
+              <SkillIcon slug={s.icon} name={s.name} url={s.iconUrl}/>
               {s.name}
             </li>
           ))}
